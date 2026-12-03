@@ -4,32 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nicolas Santner</title>
+<meta name="color-scheme" content="light">
 <meta name="description" content="Nicolas Santner, Master’s student in Finance at the University of Zurich.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f2522'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='25' font-weight='600' fill='%23b9cdb9' text-anchor='middle'%3ENS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE  personal page of a finance student: friendly, tidy, in his own words
+/* VOICE  light variant: personal page of a finance student: friendly, tidy, in his own words
    IDEA   first version kept (band, portrait, track record), in light natural tones
    PICTURE the career chart: school, studies, work and club on one 2021-2027 time axis
    COLOUR white ground, warm stone bands #efece6, charcoal ink, sage for education, sand for club, amber only for "today"
    TYPE   Instrument Sans throughout, weights for hierarchy
    LAYOUT laptop: name across the top, photo left with text right; chart full width below. phone: stacked */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#141715);
---ink:light-dark(#1f2522,#ecebe6);
---soft:light-dark(#5f655f,#a8aca5);
---line:light-dark(#e5e1d9,#2c312e);
---sky:light-dark(#efece6,#1c201e);
---skyink:light-dark(#1f2522,#ecebe6);
---tint:light-dark(#f7f5f1,#191c1a);
---study:light-dark(#7c9b80,#9cbca0);
---work:light-dark(#2d322f,#d8d5cd);
---club:light-dark(#d8c7a2,#7f7154);
---now:light-dark(#c07a25,#e0a352)}
+:root{color-scheme:light;
+--bg:#ffffff;
+--ink:#2a2f2c;
+--soft:#6b716c;
+--line:#ebe8e2;
+--sky:#ffffff;
+--skyink:#2a2f2c;
+--tint:#f8f7f4;
+--study:#93b79c;
+--work:#7d858c;
+--club:#e6d6b2;
+--now:#d9902f}
 :root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
@@ -45,7 +46,7 @@ html:not([data-lang=en]) [lang=en]{display:none!important}
 html[data-lang=en] [lang=de]{display:none!important}
 :focus-visible{outline:3px solid var(--now);outline-offset:3px}
 /* nav */
-.nav{position:sticky;top:0;z-index:10;background:var(--sky);color:var(--skyink);border-bottom:1px solid color-mix(in srgb,var(--skyink) 12%,transparent)}
+.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);color:var(--skyink);border-bottom:1px solid color-mix(in srgb,var(--skyink) 12%,transparent)}
 .nav .wrap{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;padding:8px max(5vw,16px)}
 .mono{font-weight:600;font-size:17px;text-decoration:none;margin-right:auto}
 .links{display:flex;gap:4px 20px;flex-wrap:wrap}
@@ -55,10 +56,10 @@ html[data-lang=en] [lang=de]{display:none!important}
 .lang button{font:inherit;font-weight:500;color:inherit;background:none;border:0;padding:8px 8px;min-height:40px;cursor:pointer;border-radius:6px;opacity:.7}
 .lang button[aria-pressed=true]{opacity:1;background:color-mix(in srgb,var(--skyink) 12%,transparent)}
 /* hero */
-.hero{background:var(--sky);color:var(--skyink);padding-top:clamp(28px,4vw,52px)}
-.name{font-size:clamp(46px,8.5vw,112px);font-weight:600;letter-spacing:-.035em;line-height:.95;margin-bottom:clamp(24px,3.5vw,40px)}
+.hero{background:linear-gradient(180deg,#ffffff 0%,#f6f5f1 100%);color:var(--skyink);padding-top:clamp(28px,4vw,52px)}
+.name{font-size:clamp(44px,8vw,104px);font-weight:500;letter-spacing:-.035em;line-height:.95;margin-bottom:clamp(24px,3.5vw,40px)}
 .hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:end}
-.photo{border-radius:14px 14px 0 0;overflow:hidden;width:100%;align-self:end;margin-bottom:calc(-1*clamp(40px,6vw,80px));background:#a9b3c6;aspect-ratio:4/5}
+.photo{box-shadow:0 18px 40px -24px rgba(40,45,42,.35);border-radius:14px 14px 0 0;overflow:hidden;width:100%;align-self:end;margin-bottom:calc(-1*clamp(40px,6vw,80px));background:#a9b3c6;aspect-ratio:4/5}
 .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .intro p{font-size:clamp(18px,1.7vw,21px);line-height:1.5;max-width:33em}
 .intro p+p{margin-top:12px}
@@ -67,7 +68,7 @@ html[data-lang=en] [lang=de]{display:none!important}
 .facts b{display:block;font-size:14px;font-weight:500;opacity:.75}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 20px;border-radius:8px;font:600 16px "Instrument Sans",sans-serif;text-decoration:none;border:1.5px solid var(--skyink);cursor:pointer}
-.btn.solid{background:var(--skyink);color:var(--bg)}
+.btn.solid{background:#2a2f2c;color:#fff;border-color:#2a2f2c}
 .btn.ghost{background:none;color:var(--skyink)}
 .btn svg{width:19px;height:19px;flex:none}
 /* chart */
@@ -130,7 +131,7 @@ dl{margin:0;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px 24px
 dt{color:var(--soft)}
 dd{margin:0}
 /* contact */
-.contact{background:var(--sky);color:var(--skyink)}
+.contact{background:#f6f5f1;color:var(--skyink)}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end}
 .contact h2{font-size:clamp(32px,4.5vw,52px)}
 .contact p{margin-top:12px;font-size:18px;max-width:30em}
